@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { BIO_TEXT_FR } from "@/components/site/bio";
 
 const DEFAULT_TITLE = "Figures, silhouettes et couleur";
 const DEFAULT_SUB =
   "Acrylique et techniques mixtes sur toile. Chaque pièce est unique, signée, et expédiée depuis l'atelier de Saint-Joseph-du-Lac.";
-const DEFAULT_ABOUT =
-  "Née aux Cèdres en 1965, artiste peintre autodidacte, je crée depuis plus de quarante ans. Le dessin reste au centre de ma démarche ; l'acrylique, pour sa polyvalence, en est le médium.";
+const DEFAULT_ABOUT = BIO_TEXT_FR;
 
 /**
  * Live preview of the public site's copy. Nothing is persisted: the settings
@@ -47,7 +47,7 @@ export default function Contenu({ onToast }: { onToast: (message: string) => voi
 
         <Label>À propos</Label>
         <textarea
-          rows={6}
+          rows={10}
           value={about}
           onChange={(e) => setAbout(e.target.value)}
           className="mt-2.5 w-full resize-y rounded-[11px] border border-m-line-strong bg-transparent px-4 py-3.5 text-[14px] outline-none focus:border-m-sage"
@@ -68,7 +68,7 @@ export default function Contenu({ onToast }: { onToast: (message: string) => voi
         </h2>
         <p className="mt-4 font-editorial text-[18px] leading-[1.6] text-m-stone-deep">{sub}</p>
         <div className="my-7 h-px bg-m-line" />
-        <p className="m-0 font-editorial text-[16px] leading-[1.7] text-m-stone-deep">{about}</p>
+        <p className="m-0 whitespace-pre-line font-editorial text-[16px] leading-[1.7] text-m-stone-deep">{about}</p>
       </div>
     </div>
   );
