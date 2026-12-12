@@ -7,6 +7,7 @@ import { useSite } from "@/components/site/context";
 import Reveal from "@/components/site/Reveal";
 import PaintingImage from "@/components/site/PaintingImage";
 import type { ScreenName } from "../nav";
+import { BIO_PARAGRAPHS, BIO_QUOTE } from "@/components/site/bio";
 
 interface AccueilProps {
   paintings: Painting[];
@@ -109,6 +110,10 @@ export default function Accueil({ paintings, onOpenWork, onGoto }: AccueilProps)
       </Reveal>
 
       <Reveal index={4}>
+        <AboutBlock />
+      </Reveal>
+
+      <Reveal index={5}>
         <div className="px-6 pt-[34px]">
           <div className="grid grid-cols-3 gap-3 border-t border-m-line pt-[22px]">
             <Stat value="40+" label={t("ans", "years")} />
@@ -118,6 +123,57 @@ export default function Accueil({ paintings, onOpenWork, onGoto }: AccueilProps)
         </div>
       </Reveal>
     </div>
+  );
+}
+
+/** Manon's biography, mirrored from the desktop "À propos" section. */
+function AboutBlock() {
+  const { t } = useSite();
+  const [photo, setPhoto] = useState("/manon-profile.jpg");
+
+  // The admin can replace the portrait; fall back to the bundled one.
+  useEffect(() => {
+    fetch("/api/settings")
+      .then((r) => r.json())
+      .then((d) => {
+        if (d?.profile_photo) setPhoto(d.profile_photo);
+      })
+      .catch(() => {});
+  }, []);
+
+  return (
+    <section id="apropos-mobile" className="px-6 pt-[38px]">
+      <div className="flex items-center gap-4">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={photo}
+          alt="Manon Sauvé"
+          loading="lazy"
+          className="h-[72px] w-[72px] shrink-0 rounded-full bg-m-sand object-cover object-center"
+        />
+        <div>
+          <div className="text-[10px] uppercase tracking-[.2em] text-m-sage">
+            {t("À propos", "About")}
+          </div>
+          <h2 className="m-0 mt-1 text-[24px] font-normal tracking-[-.02em]">Manon Sauvé</h2>
+        </div>
+      </div>
+
+      {BIO_PARAGRAPHS.map((para, i) => (
+        <p
+          key={i}
+          className={`font-editorial text-[17px] leading-[1.65] ${
+            i === 0 ? "mt-5 text-[#2E2C28]" : "mt-4 text-m-stone-deep"
+          }`}
+        >
+          {t(para.fr, para.en)}
+        </p>
+      ))}
+
+      <blockquote className="mx-0 mt-6 border-l-2 border-m-sage pl-4 font-editorial text-[17px] italic leading-[1.55] text-m-sage">
+        {t(BIO_QUOTE.fr, BIO_QUOTE.en)}
+      </blockquote>
+    </section>
   );
 }
 

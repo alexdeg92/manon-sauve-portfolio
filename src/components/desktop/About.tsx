@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSite } from "@/components/site/context";
 import Reveal from "@/components/site/Reveal";
+import { BIO_PARAGRAPHS, BIO_QUOTE } from "@/components/site/bio";
 
 export default function About() {
   const { t } = useSite();
@@ -37,24 +38,19 @@ export default function About() {
             </span>
             <h2 className="m-0 mt-5 text-[56px] font-normal tracking-[-.03em]">Manon Sauvé</h2>
 
-            <p className="mt-[26px] max-w-[600px] font-editorial text-[20px] leading-[1.7] text-[#2E2C28]">
-              {t(
-                "Née aux Cèdres en 1965, artiste peintre autodidacte, je crée depuis plus de quarante ans. Le dessin reste au centre de ma démarche ; l'acrylique, pour sa polyvalence, en est le médium.",
-                "Born in Les Cèdres in 1965, a self-taught painter, I have been making work for over forty years. Drawing stays at the centre of the practice; acrylic, for its range, is the medium."
-              )}
-            </p>
-            <p className="mt-5 max-w-[600px] font-editorial text-[20px] leading-[1.7] text-m-stone-deep">
-              {t(
-                "Inspirée par le corps féminin, je capte sur toile la lumière fugace des femmes et la subtilité de leurs émotions. Le travail oscille entre le portrait reconnaissable et la silhouette dissoute ; ce qui le tient, c'est la couleur.",
-                "Drawn to the female body, I try to catch on canvas the fleeting light of women and the subtlety of their emotions. The work moves between recognisable portraits and dissolved silhouettes; what holds it together is colour."
-              )}
-            </p>
+            {BIO_PARAGRAPHS.map((para, i) => (
+              <p
+                key={i}
+                className={`max-w-[600px] font-editorial text-[20px] leading-[1.7] ${
+                  i === 0 ? "mt-[26px] text-[#2E2C28]" : "mt-5 text-m-stone-deep"
+                }`}
+              >
+                {t(para.fr, para.en)}
+              </p>
+            ))}
 
             <blockquote className="mt-7 max-w-[600px] border-l-2 border-m-sage pl-5 font-editorial text-[19px] italic leading-[1.6] text-m-sage">
-              {t(
-                "« Peindre, c'est offrir un moment de silence dans un monde bruyant. »",
-                "“To paint is to offer a moment of silence in a noisy world.”"
-              )}
+              {t(BIO_QUOTE.fr, BIO_QUOTE.en)}
             </blockquote>
 
             <div className="mt-11 grid grid-cols-3 gap-5 border-t border-m-line pt-7">
