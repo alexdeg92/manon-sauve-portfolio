@@ -6,8 +6,8 @@
  */
 export const BIO_PARAGRAPHS: { fr: string; en: string }[] = [
   {
-    fr: "Je suis née aux Cèdres en 1965. Artiste peintre autodidacte, le dessin a toujours été ma première passion et demeure au cœur de mon processus de création.",
-    en: "I was born in Les Cèdres in 1965. I am a self-taught painter, and drawing has always been my first passion; it remains at the heart of my creative process.",
+    fr: "Je suis native de Les Cèdres. Artiste peintre autodidacte, le dessin a toujours été ma première passion et demeure au cœur de mon processus de création.",
+    en: "I am a native of Les Cèdres. I am a self-taught painter, and drawing has always been my first passion; it remains at the heart of my creative process.",
   },
   {
     fr: "Après des études en arts plastiques, j'ai travaillé quelques années dans le domaine de l'imprimerie, plus particulièrement en sérigraphie sur différents supports : vêtements, articles promotionnels et même des planches à neige. Cette expérience m'a permis d'explorer différents médiums, mais c'est la peinture acrylique que je privilégie aujourd'hui.",
